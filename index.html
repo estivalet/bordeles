@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bordelês | O Vinho da Lenda</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wine: '#c5a059',
+            'wine-dark': '#a38243',
+            paper: '#0c0c0c',
+            ink: '#e5e5e5',
+            surface: '#151515',
+          },
+          fontFamily: {
+            sans: ['"Helvetica Neue"', 'Arial', 'sans-serif'],
+            serif: ['Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles & Animations -->
+  <style type="text/tailwindcss">
+    @layer base {
+      html { scroll-behavior: smooth; }
+      body { 
+        background-color: theme('colors.paper'); 
+        color: theme('colors.ink'); 
+        @apply selection:bg-wine selection:text-white;
+      }
+    }
+    @layer utilities {
+      .text-balance { text-wrap: balance; }
+    }
+    
+    /* Dancing Grapes Animation */
+    @keyframes dance {
+      0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+      25% { transform: translateY(-20px) translateX(10px) rotate(10deg); }
+      50% { transform: translateY(-40px) translateX(0) rotate(20deg); }
+      75% { transform: translateY(-20px) translateX(-10px) rotate(-10deg); }
+    }
+    .grape-anim {
+      animation: dance 3s infinite ease-in-out;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: all 0.8s ease-out;
+    }
+    .reveal-left.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: all 0.8s ease-out;
+    }
+    .reveal-right.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans relative">
+  
+  <!-- Dancing Grapes -->
+  <div class="pointer-events-none fixed inset-0 z-40 overflow-hidden">
+    <div class="absolute text-wine/20 grape-anim" style="left: 10%; top: 20%; animation-delay: 0s;"><i data-lucide="grape" style="width: 32px; height: 32px;"></i></div>
+    <div class="absolute text-wine/20 grape-anim" style="left: 85%; top: 15%; animation-delay: 1s;"><i data-lucide="grape" style="width: 48px; height: 48px;"></i></div>
+    <div class="absolute text-wine/20 grape-anim" style="left: 20%; top: 70%; animation-delay: 2s;"><i data-lucide="grape" style="width: 24px; height: 24px;"></i></div>
+    <div class="absolute text-wine/20 grape-anim" style="left: 80%; top: 80%; animation-delay: 0.5s;"><i data-lucide="grape" style="width: 40px; height: 40px;"></i></div>
+    <div class="absolute text-wine/20 grape-anim" style="left: 50%; top: 40%; animation-delay: 1.5s;"><i data-lucide="grape" style="width: 36px; height: 36px;"></i></div>
+    <div class="absolute text-wine/20 grape-anim" style="left: 30%; top: 10%; animation-delay: 0.8s;"><i data-lucide="grape" style="width: 28px; height: 28px;"></i></div>
+    <div class="absolute text-wine/20 grape-anim" style="left: 70%; top: 50%; animation-delay: 2.2s;"><i data-lucide="grape" style="width: 44px; height: 44px;"></i></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-paper border-b border-white/5">
+    <div class="max-w-[1440px] mx-auto px-8 lg:px-16 h-20 flex items-center justify-between">
+      <div class="font-serif text-2xl tracking-[6px] uppercase text-wine">
+        BORDELÊS
+      </div>
+      <div class="hidden md:flex items-center gap-10 text-[11px] font-medium tracking-[2px] uppercase text-white/60">
+        <a href="#produtos" class="hover:text-white transition-colors">Produtos</a>
+        <a href="#lenda" class="hover:text-white transition-colors">A Lenda</a>
+        <a href="#contato" class="hover:text-white transition-colors">Contato</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen pt-20 flex flex-col lg:grid lg:grid-cols-[1fr_1.2fr] bg-paper">
+    <div class="flex flex-col justify-center px-8 lg:px-16 py-20 z-10">
+      <div class="reveal">
+        <span class="block text-[12px] font-sans tracking-[4px] uppercase text-wine mb-6">
+          Conheça • Compre • Deguste
+        </span>
+        <h1 class="font-serif text-5xl lg:text-[82px] text-ink mb-10 leading-[1.1] tracking-[-2px]">
+          O Vinho <br/><span class="italic">da Lenda</span>
+        </h1>
+        <a href="#produtos" class="inline-flex items-center gap-2 text-white text-[12px] uppercase tracking-[2px] border-b border-wine pb-2 hover:text-wine transition-colors w-fit">
+          Descubra
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+    <div class="relative bg-surface flex items-center justify-center p-8 lg:p-16 overflow-hidden">
+      <div class="relative w-full h-full min-h-[400px] lg:min-h-[600px] border border-white/10 bg-gradient-to-br from-[#1a1a1a] to-[#111] flex items-end p-10">
+        <img 
+          src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&q=80&w=2000" 
+          alt="Taça de vinho" 
+          class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-luminosity"
+          referrerpolicy="no-referrer"
+        />
+        <div class="absolute top-10 right-10 text-[10px] tracking-[4px] text-white/30 uppercase z-10">
+          Tradição
+        </div>
+        <div class="relative z-10 font-serif italic text-[20px] text-wine">
+          Reserva Especial
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="produtos" class="py-32 px-8 lg:px-16 bg-paper">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="mb-20">
+        <h2 class="font-serif text-4xl lg:text-[64px] text-ink mb-6 tracking-[-2px] leading-[1.1]">Nossos Produtos</h2>
+        <div class="w-16 h-px bg-wine"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+        <!-- Vinhos -->
+        <div class="reveal group cursor-pointer bg-surface border border-white/5 p-6 lg:p-8 hover:border-wine/30 transition-colors">
+          <div class="relative aspect-[3/4] overflow-hidden mb-8 border border-white/10">
+            <img 
+              src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&q=80&w=800" 
+              alt="Vinhos Bordelês" 
+              class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 mix-blend-luminosity group-hover:mix-blend-normal"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="flex items-center gap-4 mb-4">
+            <i data-lucide="wine" class="w-5 h-5 text-wine"></i>
+            <h3 class="font-serif text-2xl text-ink tracking-[-1px]">Vinhos</h3>
+          </div>
+          <p class="text-ink/50 mb-8 text-[14px] leading-[1.8]">
+            O legítimo Vinho Bordelês, resgatado da lenda para a sua taça. Tradição e qualidade em cada gota.
+          </p>
+          <button class="text-white text-[11px] font-medium tracking-[2px] uppercase hover:text-wine transition-colors flex items-center gap-2 border-b border-white/10 pb-2 group-hover:border-wine">
+            Comprar <i data-lucide="chevron-right" class="w-3 h-3"></i>
+          </button>
+        </div>
+
+        <!-- Espumantes -->
+        <div class="reveal group cursor-pointer bg-surface border border-white/5 p-6 lg:p-8 hover:border-wine/30 transition-colors" style="transition-delay: 200ms;">
+          <div class="relative aspect-[3/4] overflow-hidden mb-8 border border-white/10">
+            <img 
+              src="https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&q=80&w=800" 
+              alt="Espumantes Omerwein" 
+              class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 mix-blend-luminosity group-hover:mix-blend-normal"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="flex items-center gap-4 mb-4">
+            <i data-lucide="glass-water" class="w-5 h-5 text-wine"></i>
+            <h3 class="font-serif text-2xl text-ink tracking-[-1px]">Espumantes</h3>
+          </div>
+          <p class="text-ink/50 mb-8 text-[14px] leading-[1.8]">
+            Espumantes Omerwein. Celebre os melhores momentos da vida com elegância e frescor inigualáveis.
+          </p>
+          <button class="text-white text-[11px] font-medium tracking-[2px] uppercase hover:text-wine transition-colors flex items-center gap-2 border-b border-white/10 pb-2 group-hover:border-wine">
+            Comprar <i data-lucide="chevron-right" class="w-3 h-3"></i>
+          </button>
+        </div>
+
+        <!-- Sucos -->
+        <div class="reveal group cursor-pointer bg-surface border border-white/5 p-6 lg:p-8 hover:border-wine/30 transition-colors" style="transition-delay: 400ms;">
+          <div class="relative aspect-[3/4] overflow-hidden mb-8 border border-white/10">
+            <img 
+              src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&q=80&w=800" 
+              alt="Sucos de Uva" 
+              class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 mix-blend-luminosity group-hover:mix-blend-normal"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="flex items-center gap-4 mb-4">
+            <i data-lucide="grape" class="w-5 h-5 text-wine"></i>
+            <h3 class="font-serif text-2xl text-ink tracking-[-1px]">Sucos</h3>
+          </div>
+          <p class="text-ink/50 mb-8 text-[14px] leading-[1.8]">
+            O puro sabor da uva. Sucos integrais elaborados com as melhores safras, perfeitos para toda a família.
+          </p>
+          <button class="text-white text-[11px] font-medium tracking-[2px] uppercase hover:text-wine transition-colors flex items-center gap-2 border-b border-white/10 pb-2 group-hover:border-wine">
+            Comprar <i data-lucide="chevron-right" class="w-3 h-3"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Legend Section -->
+  <section id="lenda" class="py-32 px-8 lg:px-16 bg-surface border-y border-white/5">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div class="reveal-left relative aspect-[4/5] overflow-hidden border border-white/10 bg-gradient-to-br from-[#1a1a1a] to-[#111] p-6 lg:p-10">
+        <img 
+          src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&q=80&w=1000" 
+          alt="Vinhedo antigo" 
+          class="w-full h-full object-cover opacity-40 mix-blend-luminosity"
+          referrerpolicy="no-referrer"
+        />
+      </div>
+
+      <div class="reveal-right lg:pl-12">
+        <span class="block text-[12px] font-sans tracking-[4px] uppercase text-wine mb-6">
+          História & Tradição
+        </span>
+        <h2 class="font-serif text-4xl lg:text-[64px] mb-10 text-balance tracking-[-2px] leading-[1.1]">A Lenda do Bordelês</h2>
+        <div class="space-y-6 text-ink/50 text-[16px] leading-[1.8]">
+          <p>
+            Diz a lenda que dois primos fizeram uma viagem, percorrendo uma longa distância, para ir a uma festa de casamento. Um vinha do interior da França e o outro do interior da Itália. Cada qual levava vinho para a festa.
+          </p>
+          <p>
+            Percebendo que, nos recipientes, o vinho já estava pela metade devido às inúmeras paradas, decidiram então juntá-los e seguiram. Durante a festa, todos queriam saber o tipo do vinho e de onde viera, pois ficaram maravilhados com a qualidade.
+          </p>
+          <p>
+            Como um dos primos era habitante de Bordéus, o outro, de forma inteligente e para homenageá-lo, batizou-o de um legítimo <strong class="text-white font-normal">Vinho Bordelês</strong>.
+          </p>
+          <p>
+            Ao retornarem da viagem, os dois primos confessaram um ao outro que tipo de uvas tinham sido utilizadas e juraram guardar tudo em segredo. Este só seria revelado para um dos membros da família na posteridade, sucessivamente, para que jamais o Vinho Bordelês fosse esquecido.
+          </p>
+          <p class="pt-8 border-t border-white/5 italic text-wine">
+            Depois de longos anos de pesquisa e com uma valiosa colaboração de um habitante italiano (que preferiu ficar no anonimato), resgatamos a elaboração e o grande segredo do legítimo Vinho Bordelês.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section & Footer -->
+  <footer id="contato" class="bg-paper pt-32 pb-12 px-8 lg:px-16">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-16 mb-32">
+        <div class="lg:col-span-2">
+          <h2 class="font-serif text-3xl tracking-[4px] uppercase text-wine mb-8">Bordelês</h2>
+          <p class="text-ink/50 max-w-sm mb-8 text-[16px] leading-[1.8]">
+            O vinho da lenda, resgatado para você. Tradição, qualidade e um segredo guardado por gerações.
+          </p>
+          <div class="w-full max-w-md h-48 bg-surface border border-white/5 overflow-hidden mt-8">
+            <iframe 
+              src="https://maps.google.com/maps?q=Rua%20Angelo%20Agostini,%20166,%20Caxias%20do%20Sul&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+              width="100%" 
+              height="100%" 
+              style="border: 0;" 
+              allowfullscreen 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Localização do Vinho Bordelês"
+            ></iframe>
+          </div>
+        </div>
+        
+        <div class="lg:col-span-2">
+          <h3 class="text-[10px] tracking-[4px] uppercase text-white/30 mb-8">Contato</h3>
+          <ul class="space-y-6 text-ink/60 text-[14px] leading-[1.8]">
+            <li class="flex items-start gap-4">
+              <i data-lucide="map-pin" class="w-5 h-5 text-wine shrink-0 mt-1"></i>
+              <span>Rua Angelo Agostini, 166<br/>Bairro Pioneiro<br/>Caxias do Sul - RS<br/>CEP: 95042-090</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <i data-lucide="phone" class="w-5 h-5 text-wine shrink-0"></i>
+              <a href="https://wa.me/555432241234" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                54 3224.1234
+              </a>
+            </li>
+            <li class="flex items-center gap-4">
+              <i data-lucide="mail" class="w-5 h-5 text-wine shrink-0"></i>
+              <a href="mailto:jkelly@joiaskelly.com.br" class="hover:text-white transition-colors">
+                jkelly@joiaskelly.com.br
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-1">
+          <h3 class="text-[10px] tracking-[4px] uppercase text-white/30 mb-8">Navegação</h3>
+          <ul class="space-y-4 text-ink/60 text-[14px]">
+            <li><a href="#produtos" class="hover:text-white transition-colors">Todos os Produtos</a></li>
+            <li><a href="#produtos" class="hover:text-white transition-colors">Vinhos</a></li>
+            <li><a href="#produtos" class="hover:text-white transition-colors">Espumantes</a></li>
+            <li><a href="#produtos" class="hover:text-white transition-colors">Sucos</a></li>
+            <li><a href="#lenda" class="hover:text-white transition-colors">A Lenda</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row items-center justify-between pt-10 border-t border-white/5 text-[10px] text-white/30 uppercase tracking-[2px]">
+        <p>© 2024 Vinho Bordelês. Todos os direitos reservados.</p>
+        <p class="mt-4 md:mt-0">Evolução em tecnologia da informação</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Initialize Scroll Reveal Animations
+    document.addEventListener("DOMContentLoaded", function() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach((el) => {
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
